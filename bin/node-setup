@@ -46,6 +46,19 @@ case "$ASL_VERSION" in
 	;;
 esac
 
+case "$ASL_VERSION" in
+   3 | 3.[0-1] | 3.0.* | 3.1.[0-1] )
+	REGISTER_HOST="register.allstarlink.org"
+	STATPOST_HOST="stats.allstarlink.org"
+	STATPOST_URL="http://${STATPOST_HOST}/uhandler"
+	;;
+   * )
+	REGISTER_HOST="provision.allstarlink.org"
+	STATPOST_HOST="beacon.allstarlink.org"
+	STATPOST_URL="http://${STATPOST_HOST}"
+	;;
+esac
+
 logfile=/dev/null
 
 # ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
@@ -948,7 +961,7 @@ do_node_set_statpost() {
 	if [ $NEW_STATPOST = "Yes" ]; then
 	    # if enabled, add "statpost" to this node
 	    sed -i -e "/^\[$CURRENT_NODE]/a\\
-statpost_url = http:\/\/stats.allstarlink.org\/uhandler
+statpost_url = ${STATPOST_URL}
 "									$CONFIG_DIR/rpt.conf
 	fi
     TEMPLATE_EDIT_END $CONFIG_DIR/rpt.conf
@@ -2811,7 +2824,7 @@ For new nodes you should choose values for each one of these items.
 3 Your ham radio call sign.
 4 The type of radio interface. Most often you will use "SimpleUSB".
 5 The duplex will be explained when selected. Most often you will set it to "1".
-6 Send statistics (yes or no) to "stats.allstarlink.org". This allows you and others to see the status and connections of your node including the location on a map.
+6 Send statistics (yes or no) to the "stats" server (${STATPOST_HOST}). This allows you and others to see the status and connections of your node including the location on a map.
 7 This selection allows you to limit connections to your node.
 8 This selection allows you to tune your "SimpleUSB" and "USBRadio" interfaces.
 C This selection allows you to select/enable some "common" changes to your configuration
@@ -3129,7 +3142,7 @@ do_node_add_registration() {
 /^\[registrations]
 /^\[
 i
-register => ${CURRENT_NODE}:${CURRENT_PASSWORD}@register.allstarlink.org
+register => ${CURRENT_NODE}:${CURRENT_PASSWORD}@{$REGISTER_HOST}
 
 .
 :wq
@@ -3162,7 +3175,7 @@ do_node_add_iax_registration() {
 /^\[general]
 /^\[
 i
-;register => ${CURRENT_NODE}:${CURRENT_PASSWORD}@register.allstarlink.org
+;register => ${CURRENT_NODE}:${CURRENT_PASSWORD}@${REGISTER_HOST}
 
 .
 :wq
