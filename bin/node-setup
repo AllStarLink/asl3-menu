@@ -50,12 +50,12 @@ case "$ASL_VERSION" in
    3 | 3.[0-1] | 3.0.* | 3.1.[0-1] )
 	REGISTER_HOST="register.allstarlink.org"
 	STATPOST_HOST="stats.allstarlink.org"
-	STATPOST_URL="http://${STATPOST_HOST}/uhandler"
+	STATPOST_URL="https://${STATPOST_HOST}/uhandler"
 	;;
    * )
 	REGISTER_HOST="provision.allstarlink.org"
 	STATPOST_HOST="beacon.allstarlink.org"
-	STATPOST_URL="http://${STATPOST_HOST}"
+	STATPOST_URL="https://${STATPOST_HOST}"
 	;;
 esac
 

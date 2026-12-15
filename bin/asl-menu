@@ -286,7 +286,7 @@ do_check_asl_register() {
 	    --timeout=5				\
 	    --tries=1				\
 	    --no-verbose			\
-	    "http://${REGISTER_HOST}"		\
+	    "https://${REGISTER_HOST}"		\
 	    2>&1)
     RC=$?
     if [ $RC -eq 0 ]; then
