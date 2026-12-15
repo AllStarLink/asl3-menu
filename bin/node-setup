@@ -3142,7 +3142,7 @@ do_node_add_registration() {
 /^\[registrations]
 /^\[
 i
-register => ${CURRENT_NODE}:${CURRENT_PASSWORD}@{$REGISTER_HOST}
+register => ${CURRENT_NODE}:${CURRENT_PASSWORD}@${REGISTER_HOST}
 
 .
 :wq
