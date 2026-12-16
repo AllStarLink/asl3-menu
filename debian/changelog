@@ -1,3 +1,10 @@
+asl3-menu (1.20-1) stable; urgency=medium
+
+  * node-setup: set GPIO direction for "Assert GPIO (pin 8) when keyed" customizations (#111)
+  * asl-menu, node-setup: updates to support IPv6 (dual-stack) (#112)
+
+ -- Allan Nathanson <wa3wco@arrl.net>  Wed, 16 Dec 2026 15:22:49 -0500
+
 asl3-menu (1.19-1) stable; urgency=medium
 
   * Run the .postinst cleanups after a restore (#109)
