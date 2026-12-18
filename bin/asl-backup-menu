@@ -137,6 +137,25 @@ explain_wget_error()
 
 # ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
 
+# Print the value of a setting in savenode.conf.  The file is read as text,
+# never sourced: this script runs as root, the file belongs to "asterisk".
+# As in the shell, the last assignment counts, the value may be quoted, and
+# an unquoted value ends at the first space.
+get_savenode_setting()
+{
+    local value
+
+    value=$(sed -n -E "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*//p" "$SAVENODE_CONFIG" | tail -n 1)
+    case "$value" in
+	\"* )	value=${value#\"}; value=${value%%\"*}	;;
+	\'* )	value=${value#\'}; value=${value%%\'*}	;;
+	* )	value=${value%%[[:space:]]*}		;;
+    esac
+    printf '%s' "$value"
+}
+
+# ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+
 do_check_savenode_settings()
 {
     # check primary node settings file, exit on error
@@ -145,17 +164,25 @@ do_check_savenode_settings()
 	return 1
     fi
 
-    # source the settings
-    .  $SAVENODE_CONFIG
+    # read the settings
+    NODE=$(get_savenode_setting NODE)
+    PASSWORD=$(get_savenode_setting PASSWORD)
+    ENABLE=$(get_savenode_setting ENABLE)
 
     # check if configured/enabled
-    if [ $ENABLE -eq 0 -o -z "$NODE" -o -z "$PASSWORD" ]; then
+    if [[ $ENABLE =~ ^0*$ || -z "$NODE" || -z "$PASSWORD" ]]; then
 	ERR="The node settings file (\"$SAVENODE_CONFIG\") has not been initialized.  Use the ASL configuration menu to update your node configuration."
 	return 1
     fi
 
+    # check the node number (as text: "-lt" would evaluate it as an expression)
+    if ! [[ $NODE =~ ^[0-9]+$ ]]; then
+	ERR="The node number in the node settings file (\"$SAVENODE_CONFIG\") is not valid."
+	return 1
+    fi
+
     # check if backups are support for this node
-    if [[ $NODE -lt 2000 || $NODE =~ ^1.* ]]; then
+    if ! [[ $NODE =~ ^[2-9][0-9]{3,5}$ ]]; then
 	ERR="Backups are not supported for node numbers less than \"2000\" or any node number that starts with \"1\"."
 	return 1
     fi
