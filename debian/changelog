@@ -1,3 +1,10 @@
+asl3-menu (1.21-1) stable; urgency=medium
+
+  * GHSA-9244-4j8q-342j: Potential privilege escalation from modified Asterisk
+    configuration
+
+ -- Helium <jason@mfamily.org>  Fri, 18 Dec 2026 19:30:14 -0500
+
 asl3-menu (1.20-1) stable; urgency=medium
 
   * node-setup: set GPIO direction for "Assert GPIO (pin 8) when keyed" customizations (#111)
