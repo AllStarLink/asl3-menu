@@ -73,11 +73,12 @@ get_asl_package_info()
 	    dpkg-query			\
 		--showformat='${db:Status-Abbrev};  ${binary:Package;-30}  ${Version}\n'	\
 		--show			\
-		asl-apt-repos		\
-		asl3\*			\
-		dahdi\* 		\
 		allmon3\*		\
+		asl-apt-repos		\
+		asl-web-ui		\
+		asl3\*			\
 		cockpit\* 		\
+		dahdi\* 		\
 	    2>/dev/null			\
 	    | grep -e "^ii"		\
 	    | sed -e 's/^.*;//'		\
