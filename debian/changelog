@@ -1,3 +1,10 @@
+asl3-menu (1.22-1) stable; urgency=medium
+
+  * asl-show-version: include asl-web-ui in list of packages (#114) 
+  * Add man pages for asl-menu, node-setup and asl-show-version (#115)
+
+ -- Allan Nathanson <wa3wco@arrl.net>  Sat, 26 Dec 2026 19:55:08 -0500
+
 asl3-menu (1.21-1) stable; urgency=medium
 
   * GHSA-9244-4j8q-342j: Potential privilege escalation from modified Asterisk
